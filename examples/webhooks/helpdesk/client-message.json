@@ -20,6 +20,7 @@
         "url": "https://fs.getcourse.ru/fileservice/file/download/a/384201/sc/136/h/6a3f27c091db845e2f0c93b71a5d4e68.jpg"
       }
     ],
+    "event_transports": [0],
     "personal_manager_id": null
   },
   {
@@ -39,6 +40,7 @@
     },
     "message_id": 1230419265,
     "attached_files": [],
+    "event_transports": [11],
     "personal_manager_id": null
   },
   {
@@ -65,6 +67,7 @@
         "url": "https://fs.getcourse.ru/fileservice/file/download/a/384201/sc/203/h/1f86d3095c7ba24e08d5f19c63e07a4b.jpg"
       }
     ],
+    "event_transports": [0],
     "personal_manager_id": 498215647
   }
 ]
