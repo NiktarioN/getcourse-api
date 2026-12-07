@@ -25,8 +25,7 @@ export interface WebhookDialogBase {
    */
   message: string;
   dialog_id: number;
-  /** null у сообщений от сотрудника во «Входящих» — в HelpDesk там приходит 0 */
-  transport: MessageTransport | null;
+  transport: MessageTransport;
   user_data: WebhookDialogUser;
   /** Время сообщения в формате "2026-07-24 11:14:09" — не ISO, в отличие от ts в новых событиях */
   created_at: string;
@@ -34,6 +33,8 @@ export interface WebhookDialogBase {
   message_id: number;
   /** Всегда массив, при отсутствии файлов — пустой */
   attached_files: WebhookDialogFile[];
+  /** Каналы, в которые доставлено сообщение */
+  event_transports: MessageTransport[];
   /** null, если ответственный за диалог не назначен */
   personal_manager_id: number | null;
 }
