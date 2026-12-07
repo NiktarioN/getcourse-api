@@ -81,6 +81,12 @@ export interface MailingParams {
   [key: string]: unknown;
 }
 
+/** Тег рассылки */
+export interface MailingTag {
+  id: number;
+  name: string;
+}
+
 /** Рассылка */
 export interface Mailing {
   id: number;
@@ -95,6 +101,8 @@ export interface Mailing {
   parent_id: number | null;
   /** Контекст рассылки */
   object_type: 'UserContext' | 'DealContext' | 'UserProductContext';
+  /** Теги в порядке присвоения, у рассылки без тегов — `[]` */
+  tags: MailingTag[];
 }
 
 /** Рассылка с настройками — ответ `getMailings({ showInfo: true })` */

@@ -44,6 +44,18 @@ describe('school', () => {
     expect(response.data.every((mailing) => Object.hasOwn(mailing, 'params'))).toBe(true);
   });
 
+  it('getMailings: теги', async () => {
+    const response = await gc.getMailings({ limit: 5 });
+
+    globalThis.console.dir(
+      response.data.map((mailing) => mailing.tags),
+      { depth: null },
+    );
+
+    expect(response.status).toBe(true);
+    expect(response.data.every((mailing) => Array.isArray(mailing.tags))).toBe(true);
+  });
+
   it.skipIf(Number.isNaN(mailingId))('getMailingContent', async () => {
     await expectTrue(gc.getMailingContent(mailingId));
   });
