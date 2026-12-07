@@ -47,7 +47,11 @@ import type {
   SentTicketMessageResult,
   UserDialog,
 } from './types/models/dialog.ts';
-import type { LessonAnswer, LessonAnswerComment } from './types/models/lesson.ts';
+import type {
+  AddedLessonAnswerComment,
+  LessonAnswer,
+  LessonAnswerStatusChange,
+} from './types/models/lesson.ts';
 import type {
   Mailing,
   MailingContent,
@@ -532,14 +536,14 @@ export default class GetCourse {
   /** Добавить комментарий к ответу на урок */
   async addLessonAnswerComment(
     body: AddLessonAnswerCommentRequest,
-  ): Promise<ApiResponse<LessonAnswerComment>> {
+  ): Promise<ApiResponse<AddedLessonAnswerComment>> {
     return this.transport.post('lesson/add-comment-to-lesson-answer', body);
   }
 
   /** Изменить статус ответа на урок */
   async changeLessonAnswerStatus(
     body: ChangeLessonAnswerStatusRequest,
-  ): Promise<ApiResponse<LessonAnswer>> {
+  ): Promise<ApiResponse<LessonAnswerStatusChange>> {
     return this.transport.post('lesson/change-status-answers', body);
   }
 
