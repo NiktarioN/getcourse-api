@@ -1,4 +1,4 @@
-import { describe, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import gc from '../helpers/client.ts';
 import envNum from '../helpers/env.ts';
@@ -11,6 +11,18 @@ const userId = envNum(process.env.TEST_ADMIN_USER_ID);
 describe('lesson', () => {
   it.skipIf(Number.isNaN(lessonId))('getLessonAnswers', async () => {
     await expectTrue(gc.getLessonAnswers(lessonId));
+  });
+
+  it.skipIf(Number.isNaN(lessonId))('getLessonAnswers: файлы', async () => {
+    const response = await gc.getLessonAnswers(lessonId);
+
+    globalThis.console.dir(
+      response.data.map((answer) => answer.files),
+      { depth: null },
+    );
+
+    expect(response.status).toBe(true);
+    expect(response.data.every((answer) => Array.isArray(answer.files))).toBe(true);
   });
 
   it.skipIf(Number.isNaN(lessonAnswerId) || Number.isNaN(userId))(

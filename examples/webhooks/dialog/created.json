@@ -16,6 +16,7 @@
     },
     "message_id": 1230422057,
     "attached_files": [],
+    "event_transports": [0],
     "personal_manager_id": null
   },
   {
@@ -35,6 +36,7 @@
     },
     "message_id": 1230419117,
     "attached_files": [],
+    "event_transports": [7],
     "personal_manager_id": 498215647
   },
   {
@@ -58,6 +60,7 @@
         "url": "https://account.getcourse.ru/pl/fileservice/user/file/download/h/4f1c8a2be97d0356a1e4b7c8d92f0a13.eml"
       }
     ],
+    "event_transports": [1],
     "personal_manager_id": null
   }
 ]

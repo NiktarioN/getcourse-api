@@ -19,10 +19,15 @@ export interface GetWebinarStatsRequest extends PaginationParams {
   minDate?: string;
   /** Верхняя граница даты вебинара, `Y-m-d` или `Y-m-d H:i:s` */
   maxDate?: string;
+  /** Сколько каждый участник смотрел вебинар, досмотрел ли до конца, когда входил и выходил */
   show_presence?: boolean;
+  /** Клики участников по важным блокам */
   show_clicks?: boolean;
+  /** Сообщения участников в чате вебинара, включая удалённые */
   show_comments?: boolean;
+  /** Заказы участников, созданные на странице вебинара или на странице после него */
   show_deals?: boolean;
+  /** Платежи участников с ID заказа */
   show_payments?: boolean;
 }
 
